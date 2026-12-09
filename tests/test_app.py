@@ -44,4 +44,4 @@ def test_invalid_leave(client):
         "reason": "Vacation",
         "days": -5
     })
-    assert response.status_code == 400                                                                                                                                                                        
+    assert response.status_code == 400
