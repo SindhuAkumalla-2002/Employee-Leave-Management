@@ -8,13 +8,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Hello GitHub Actions
-        run: echo "Hello from GitHub Actions!"
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-      - name: Verify environment
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
         run: |
-          whoami
-          pwd
-          python3 --version
-          git --version
-          docker --version
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run Flake8
+        run: flake8 .
+
+      - name: Run Pytest
+        run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t employee-leave-management:ci .
+
+      - name: Verify Docker image
+        run: docker images
