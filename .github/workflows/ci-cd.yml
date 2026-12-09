@@ -1,0 +1,20 @@
+name: Employee Leave Management CI/CD
+
+on:
+  push:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello GitHub Actions
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Verify environment
+        run: |
+          whoami
+          pwd
+          python3 --version
+          git --version
+          docker --version
